@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Escalas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>📅 Sistema de Escalas</h1>
+    <nav>
+      <button data-view="calendario" class="tab active">Calendário</button>
+      <button data-view="colaboradores" class="tab">Colaboradores</button>
+      <button data-view="funcoes" class="tab">Funções</button>
+      <button data-view="jornadas" class="tab">Jornadas</button>
+      <button data-view="dias" class="tab">Dias</button>
+    </nav>
+  </header>
+
+  <!-- ============================== CALENDÁRIO ============================== -->
+  <main id="view-calendario">
+    <section class="panel">
+      <h2>Gerar escala automática</h2>
+      <form id="form-gerar">
+        <label>Template
+          <select id="gerar-template">
+            <option value="5x2">5x2 (seg–sex)</option>
+            <option value="12x36">12x36 (plantão)</option>
+          </select>
+        </label>
+        <label>Semanas
+          <select id="gerar-semanas">
+            <option value="3" selected>3 (atual + 2)</option>
+            <option value="4">4</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+        <button type="submit" class="primary">⚙️ Gerar</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 id="cal-periodo">…</h2>
+        <div>
+          <button id="btn-limpar" class="ghost">🧹 Limpar período</button>
+        </div>
+      </div>
+      <div id="alertas" class="alertas"></div>
+      <div id="calendario" class="calendario"></div>
+      <div class="legenda">
+        <span class="chip manha">Manhã</span>
+        <span class="chip tarde">Tarde</span>
+        <span class="chip noite">Noite</span>
+        <span class="chip d12">12x36 Dia</span>
+        <span class="chip n12">12x36 Noite</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================= COLABORADORES ============================ -->
+  <main id="view-colaboradores" hidden>
+    <section class="panel">
+      <h2>Novo colaborador</h2>
+      <form id="form-colaborador">
+        <input id="colab-nome" type="text" placeholder="Nome" required />
+        <select id="colab-funcao" required></select>
+        <button type="submit" class="primary">Adicionar</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Colaboradores</h2>
+      <table class="tabela">
+        <thead><tr><th>Nome</th><th>Função</th><th></th></tr></thead>
+        <tbody id="tabela-colaboradores"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- ================================ FUNÇÕES =============================== -->
+  <main id="view-funcoes" hidden>
+    <section class="panel">
+      <h2>Nova função</h2>
+      <form id="form-funcao">
+        <input id="funcao-nome" type="text" placeholder="Nome da função" required />
+        <button type="submit" class="primary">Adicionar</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Funções</h2>
+      <table class="tabela">
+        <thead><tr><th>Nome</th><th></th></tr></thead>
+        <tbody id="tabela-funcoes"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- =============================== JORNADAS =============================== -->
+  <main id="view-jornadas" hidden>
+    <section class="panel">
+      <h2>Nova jornada</h2>
+      <form id="form-jornada">
+        <input id="jornada-nome" type="text" placeholder="Nome (ex.: Manhã)" required />
+        <label>Início <input id="jornada-inicio" type="time" value="07:00" required /></label>
+        <label>Fim <input id="jornada-fim" type="time" value="15:00" required /></label>
+        <label>Horas/dia <input id="jornada-horas" type="number" step="0.5" value="8" min="1" max="24" required /></label>
+        <button type="submit" class="primary">Adicionar</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Jornadas</h2>
+      <table class="tabela">
+        <thead><tr><th>Nome</th><th>Início</th><th>Fim</th><th>Horas/dia</th></tr></thead>
+        <tbody id="tabela-jornadas"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- ================================= DIAS ================================= -->
+  <main id="view-dias" hidden>
+    <section class="panel">
+      <h2>Novo dia</h2>
+      <form id="form-dia">
+        <input id="dia-nome" type="text" placeholder="Nome (ex.: sexta)" required />
+        <label>Número (0=seg … 6=dom)
+          <input id="dia-numero" type="number" min="0" max="6" required />
+        </label>
+        <label class="checkbox"><input id="dia-util" type="checkbox" checked /> Dia útil</label>
+        <button type="submit" class="primary">Adicionar</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Dias da semana</h2>
+      <table class="tabela">
+        <thead><tr><th>Nome</th><th>Número</th><th>Útil?</th></tr></thead>
+        <tbody id="tabela-dias"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
